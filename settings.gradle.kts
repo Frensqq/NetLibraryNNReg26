@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "NetLibraryRegion26"
 include(":app")
- 
+include(":NetLibrary")
