@@ -1,6 +1,10 @@
 package com.example.netlibrary.domain.repository
 
 import com.example.netlibrary.domain.model.NetworkResults
+import com.example.netlibrary.domain.model.OTPReq
+import com.example.netlibrary.domain.model.OTPReqResponse
+import com.example.netlibrary.domain.model.OTPRes
+import com.example.netlibrary.domain.model.OTPResResponse
 import com.example.netlibrary.domain.model.Product
 import com.example.netlibrary.domain.model.Project
 import com.example.netlibrary.domain.model.RequestAuth
@@ -60,5 +64,9 @@ interface PBRepository {
 
 
     suspend fun getOrders(): NetworkResults<ResponsesOrders>
+
+    suspend fun postOTPReq( request: OTPReq): NetworkResults<OTPReqResponse>
+
+    suspend fun postOTPRes( request: OTPRes): NetworkResults<OTPResResponse>
 }
 

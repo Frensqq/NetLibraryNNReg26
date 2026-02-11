@@ -1,5 +1,9 @@
 package com.example.netlibrary.data.remoute
 
+import com.example.netlibrary.domain.model.OTPReq
+import com.example.netlibrary.domain.model.OTPReqResponse
+import com.example.netlibrary.domain.model.OTPRes
+import com.example.netlibrary.domain.model.OTPResResponse
 import com.example.netlibrary.domain.model.Product
 import com.example.netlibrary.domain.model.Project
 import com.example.netlibrary.domain.model.RequestAuth
@@ -81,6 +85,12 @@ interface PBApi {
 
     @GET("collections/orders/records")
     suspend fun getOrders(): ResponsesOrders
+
+    @POST("collections/users/request-otp")
+    suspend fun postOTPReq(@Body request: OTPReq): OTPReqResponse
+
+    @POST("collections/users/auth-with-otp")
+    suspend fun postOTPRes(@Body request: OTPRes): OTPResResponse
 
 
 

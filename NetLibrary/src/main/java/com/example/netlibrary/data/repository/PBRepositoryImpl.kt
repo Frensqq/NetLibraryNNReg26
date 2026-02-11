@@ -5,6 +5,10 @@ import android.content.Context
 import com.example.netlibrary.data.remoute.PBApi
 import com.example.netlibrary.domain.model.Error400
 import com.example.netlibrary.domain.model.NetworkResults
+import com.example.netlibrary.domain.model.OTPReq
+import com.example.netlibrary.domain.model.OTPReqResponse
+import com.example.netlibrary.domain.model.OTPRes
+import com.example.netlibrary.domain.model.OTPResResponse
 import com.example.netlibrary.domain.model.Product
 import com.example.netlibrary.domain.model.Project
 import com.example.netlibrary.domain.model.RequestAuth
@@ -148,6 +152,14 @@ class PBRepositoryImpl(private val api: PBApi, private val context: Context, pri
 
     override suspend fun getOrders(): NetworkResults<ResponsesOrders> =safeApiCall{
         api.getOrders()
+    }
+
+    override suspend fun postOTPReq(request: OTPReq): NetworkResults<OTPReqResponse> =safeApiCall{
+        api.postOTPReq(request)
+    }
+
+    override suspend fun postOTPRes(request: OTPRes): NetworkResults<OTPResResponse> =safeApiCall{
+        api.postOTPRes(request)
     }
 
 }
