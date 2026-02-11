@@ -14,6 +14,7 @@ import com.example.netlibrary.domain.model.ResponseCart
 import com.example.netlibrary.domain.model.ResponseOrder
 import com.example.netlibrary.domain.model.ResponseRegister
 import com.example.netlibrary.domain.model.ResponsesNews
+import com.example.netlibrary.domain.model.ResponsesOrders
 import com.example.netlibrary.domain.model.ResponsesProduct
 import com.example.netlibrary.domain.model.ResponsesProject
 import com.example.netlibrary.domain.model.User
@@ -56,5 +57,8 @@ interface PBRepository {
     suspend fun patchCart( id_bucket: String,  request: RequestCart):  NetworkResults<ResponseCart>
 
     suspend fun postOrder( request: RequestOrder): NetworkResults<ResponseOrder>
+
+
+    suspend fun getOrders(): NetworkResults<ResponsesOrders>
 }
 

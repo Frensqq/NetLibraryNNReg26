@@ -18,6 +18,7 @@ import com.example.netlibrary.domain.model.ResponseCart
 import com.example.netlibrary.domain.model.ResponseOrder
 import com.example.netlibrary.domain.model.ResponseRegister
 import com.example.netlibrary.domain.model.ResponsesNews
+import com.example.netlibrary.domain.model.ResponsesOrders
 import com.example.netlibrary.domain.model.ResponsesProduct
 import com.example.netlibrary.domain.model.ResponsesProject
 import com.example.netlibrary.domain.model.User
@@ -143,6 +144,10 @@ class PBRepositoryImpl(private val api: PBApi, private val context: Context, pri
 
     override suspend fun register(request: RequestRegister): NetworkResults<ResponseRegister> =safeApiCall{
         api.register(request)
+    }
+
+    override suspend fun getOrders(): NetworkResults<ResponsesOrders> =safeApiCall{
+        api.getOrders()
     }
 
 }

@@ -8,7 +8,7 @@ data class RequestUser (
     val emailVisibility	: Boolean,
     val firstname: String,
     val lastname	: String,
-    val secondnam : String,
+    val secondname : String,
     val datebirthday	: String,
     val gender	: String,
     )
